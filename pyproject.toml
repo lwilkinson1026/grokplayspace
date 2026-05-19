@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "grokplayspace-motor-cad"
+version = "0.1.0"
+description = "Parametric CadQuery models for an electric motor - a Grok Playspace project"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "lwilkinson1026 + Grok", email = "lwilkinson1026@users.noreply.github.com"}
+]
+keywords = ["cadquery", "step", "parametric", "motor", "cad", "3d-printing"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Manufacturing",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+
+dependencies = [
+    "cadquery>=2.4.0",
+]
+
+[project.optional-dependencies]
+cli = ["typer[all]>=0.9", "rich>=13"]
+dev = ["pytest", "black", "ruff"]
+
+# For a simple playspace script we keep generate_motor.py at the root.
+# Future versions can split into a proper motor_cad/ package with CLI.
+
+[tool.hatch.build.targets.wheel]
+packages = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
